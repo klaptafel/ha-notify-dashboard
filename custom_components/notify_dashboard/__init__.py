@@ -273,10 +273,15 @@ async def _async_ensure_core(hass: HomeAssistant) -> None:
             event_data[ATTR_ACTION_DATA] = call.data[ATTR_ACTION_DATA]
         hass.bus.async_fire(EVENT_NOTIFICATION_ACTION, event_data)
 
-    hass.services.async_register(DOMAIN, SERVICE_DISMISS, handle_dismiss, schema=DISMISS_SCHEMA)
+    # HA's own schema type hints now require probatio, not voluptuous, on
+    # both calls below; this still works at runtime, both libraries are
+    # still installed.
+    hass.services.async_register(
+        DOMAIN, SERVICE_DISMISS, handle_dismiss, schema=DISMISS_SCHEMA  # type: ignore[arg-type]
+    )
     hass.services.async_register(DOMAIN, SERVICE_DISMISS_ALL, handle_dismiss_all)
     hass.services.async_register(
-        DOMAIN, SERVICE_FIRE_ACTION, handle_fire_action, schema=FIRE_ACTION_SCHEMA
+        DOMAIN, SERVICE_FIRE_ACTION, handle_fire_action, schema=FIRE_ACTION_SCHEMA  # type: ignore[arg-type]
     )
 
 
