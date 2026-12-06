@@ -124,7 +124,9 @@ class NotifyDashboardConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         default = user_input.get(CONF_MIRROR_DISMISS_TO, []) if user_input else []
         return self.async_show_form(
-            step_id="user", data_schema=_mirror_dismiss_schema(self.hass, default), errors=errors
+            step_id="user",
+            data_schema=_mirror_dismiss_schema(self.hass, default),  # type: ignore[arg-type]
+            errors=errors,
         )
 
 
@@ -153,5 +155,7 @@ class NotifyDashboardOptionsFlow(config_entries.OptionsFlow):
             else self.config_entry.options.get(CONF_MIRROR_DISMISS_TO, [])
         )
         return self.async_show_form(
-            step_id="init", data_schema=_mirror_dismiss_schema(self.hass, current), errors=errors
+            step_id="init",
+            data_schema=_mirror_dismiss_schema(self.hass, current),  # type: ignore[arg-type]
+            errors=errors,
         )
