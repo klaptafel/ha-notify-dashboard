@@ -25,13 +25,17 @@ A `notify.dashboard` notify service plus a matching Lovelace card, so notificati
 
 ## Installation
 
+<!-- ha-marketplace:exclude-start -->
 This integration isn't in the Marketplace catalog yet, so add it as a custom repository.
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=klaptafel&repository=ha-notify-dashboard&category=integration)
 
 1. In the Marketplace, add `https://github.com/klaptafel/ha-notify-dashboard` as a custom repository
    (category: Integration).
-2. Install "Notify Dashboard" and restart Home Assistant.
+2. Install "Notify Dashboard".
+<!-- ha-marketplace:exclude-end -->
+
+Restart Home Assistant.
 
 ---
 

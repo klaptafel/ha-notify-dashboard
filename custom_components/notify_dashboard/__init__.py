@@ -372,6 +372,10 @@ async def _async_mirror_clear(hass: HomeAssistant, tag: str) -> None:
             else hass.services.has_service("notify", target)
         )
         if not exists:
+            # single_instance_allowed (config_flow.py): at most one entry,
+            # and this runs from YAML-only setup too (see _async_ensure_core),
+            # where there's no entry to attach to at all.
+            entries = hass.config_entries.async_entries(DOMAIN)
             ir.async_create_issue(
                 hass,
                 DOMAIN,
@@ -380,6 +384,7 @@ async def _async_mirror_clear(hass: HomeAssistant, tag: str) -> None:
                 severity=ir.IssueSeverity.WARNING,
                 translation_key="missing_mirror_target",
                 translation_placeholders={"entity_id": target},
+                config_entry_id=entries[0].entry_id if entries else None,
             )
             return
         ir.async_delete_issue(hass, DOMAIN, issue_id)
